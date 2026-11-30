@@ -18,12 +18,18 @@ EXCUSE = (
 )
 
 
-def main() -> None:
-    text = EXCUSE.strip()
+def validate_entry(text: str) -> str:
+    """Return the entry text, refusing anything that is not one line of 1-200 chars."""
+    text = text.strip()
     if not text or not 1 <= len(text) <= 200:
         raise SystemExit("entry must be 1-200 characters, not only whitespace")
     if "\n" in text:
         raise SystemExit("entry must be a single line")
+    return text
+
+
+def main() -> None:
+    text = validate_entry(EXCUSE)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
